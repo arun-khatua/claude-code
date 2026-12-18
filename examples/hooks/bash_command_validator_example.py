@@ -61,13 +61,22 @@ def main():
         # Exit code 1 shows stderr to the user but not to Claude
         sys.exit(1)
 
+    if not isinstance(input_data, dict):
+        sys.exit(0)
+
     tool_name = input_data.get("tool_name", "")
     if tool_name != "Bash":
         sys.exit(0)
 
-    tool_input = input_data.get("tool_input", {})
-    command = tool_input.get("command", "")
+    tool_input = input_data.get("tool_input")
+    if not isinstance(tool_input, dict):
+        sys.exit(0)
 
+    command = tool_input.get("command", "")
+    if not isinstance(command, str):
+        sys.exit(0)
+
+    command = command.lstrip()
     if not command:
         sys.exit(0)
 
